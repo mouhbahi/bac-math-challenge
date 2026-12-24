@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BAC 18 — منصة التحدي والامتياز</title>
+  <title>رفيق الباك — BAC 2027</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -18,9 +18,11 @@
       --primary: #6366f1;
       --accent-cyan: #06b6d4;
       --gold: #fbbf24;
+      --danger: #ef4444;
+      --ok: #10b981;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       font-family: 'Cairo', system-ui, -apple-system, sans-serif;
     }
@@ -36,7 +38,7 @@
       padding: 20px 16px;
     }
 
-    .container { max-width: 1120px; margin: 0 auto; }
+    .container { max-width: 1140px; margin: 0 auto; }
 
     .auth-wrapper {
       min-height: calc(100vh - 40px);
@@ -47,7 +49,7 @@
 
     .auth-box {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       background: var(--surface);
       backdrop-filter: blur(16px);
       border: 1px solid var(--border);
@@ -69,56 +71,43 @@
     }
 
     .auth-box h2 { margin: 0 0 6px 0; font-size: 24px; font-weight: 800; }
-    .auth-subtitle { color: var(--text-muted); font-size: 13px; margin-bottom: 18px; }
-    .input-group { margin-bottom: 14px; }
+    .auth-subtitle { color: var(--text-muted); font-size: 13px; margin-bottom: 16px; }
+    .mode-note { font-size: 12px; color: var(--accent-cyan); margin-bottom: 12px; }
+    .input-group { margin-bottom: 13px; }
+    .input-group label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
 
-    .input-group label {
-      display: block;
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    input, select {
+    input, select, textarea {
       width: 100%;
       background: rgba(9, 13, 22, 0.9);
       color: var(--text-main);
       border: 1px solid var(--border);
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-radius: 12px;
       font-size: 14px;
       outline: none;
     }
 
-    input:focus, select:focus {
+    input:focus, select:focus, textarea:focus {
       border-color: var(--border-focus);
       box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
     }
 
     button {
-      width: 100%;
       border: none;
-      padding: 12px 16px;
+      padding: 11px 15px;
       border-radius: 12px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    button.primary {
-      background: linear-gradient(135deg, var(--primary), #4f46e5);
-      color: #fff;
-    }
-
-    button.ghost {
-      background: transparent;
-      color: var(--text-muted);
-      margin-top: 10px;
-    }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    button.full { width: 100%; }
+    button.primary { background: linear-gradient(135deg, var(--primary), #4f46e5); color: #fff; }
+    button.danger { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    button.ok { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    button.ghost { background: transparent; color: var(--text-muted); margin-top: 8px; width: 100%; }
 
     .error {
       color: #fca5a5;
@@ -127,14 +116,8 @@
       padding: 10px 12px;
       border-radius: 10px;
       font-size: 13px;
-      margin-bottom: 14px;
-      display: none;
-    }
-
-    .mode-note {
-      font-size: 12px;
-      color: var(--accent-cyan);
       margin-bottom: 12px;
+      display: none;
     }
 
     header {
@@ -143,71 +126,25 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 18px 22px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
     }
 
     .hud-stats { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-
     .stat-pill {
       background: rgba(9, 13, 22, 0.85);
       border: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 12px;
       font-size: 13px;
     }
-
     .stat-pill strong { color: var(--accent-cyan); font-size: 15px; }
 
-    .btn-logout {
-      width: auto;
-      background: rgba(239, 68, 68, 0.14);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.3);
-      padding: 8px 14px;
-    }
-
-    .rank-progress-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 20px;
-      margin-bottom: 20px;
-    }
-
-    .progress-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      margin-bottom: 8px;
-      color: var(--text-muted);
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 10px;
-      background: rgba(9, 13, 22, 0.9);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--primary), var(--accent-cyan));
-      transition: width 0.4s ease;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 18px;
-    }
-
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 18px; }
     .card {
       background: var(--surface);
       backdrop-filter: blur(14px);
@@ -215,14 +152,13 @@
       border-radius: 18px;
       padding: 20px;
     }
+    .card h3 { margin: 0 0 12px 0; font-size: 17px; font-weight: 800; }
 
-    .card h3 { margin: 0 0 14px 0; font-size: 17px; font-weight: 800; }
-
-    .lesson-item {
+    .task-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       padding: 12px;
       background: rgba(9, 13, 22, 0.65);
       border: 1px solid var(--border);
@@ -230,77 +166,50 @@
       margin-bottom: 10px;
     }
 
-    .lesson-item select { width: auto; padding: 6px 10px; font-size: 12px; }
-
-    .badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
-      display: inline-block;
-      margin-top: 5px;
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .muted { color: var(--text-muted); font-size: 13px; }
+    .log-item {
+      border-right: 3px solid var(--primary);
+      padding: 8px 12px;
+      background: rgba(9, 13, 22, 0.55);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      line-height: 1.6;
     }
-
-    .unlocked { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
-    .active { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
-    .locked { background: rgba(148, 163, 184, 0.14); color: #94a3b8; }
-
-    .scope-list { margin: 10px 0 0 0; padding-right: 18px; font-size: 14px; line-height: 1.8; }
-
     .leader-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 11px 14px;
+      padding: 10px 13px;
       border-radius: 12px;
       background: rgba(9, 13, 22, 0.7);
       border: 1px solid var(--border);
       margin-bottom: 8px;
       font-size: 14px;
     }
-
-    .leader-row.top-1 {
-      border-color: rgba(251, 191, 36, 0.45);
-      background: linear-gradient(90deg, rgba(251, 191, 36, 0.12), rgba(9, 13, 22, 0.75));
-    }
-
-    .rank-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      font-weight: 800;
-      font-size: 12px;
-      margin-left: 8px;
-    }
-
-    .top-1 .rank-num { background: var(--gold); color: #000; }
+    .top-1 { border-color: rgba(251, 191, 36, 0.45); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   </style>
 </head>
 <body>
 
   <div id="auth-screen" class="auth-wrapper">
     <div class="auth-box">
-      <span class="brand-badge">BAC 2027 • EDITION</span>
+      <span class="brand-badge">رفيق الباك • BAC 2027</span>
       <h2 id="auth-heading">تسجيل الدخول</h2>
-      <div class="auth-subtitle" id="auth-sub">ادخل باسم المستخدم وكلمة السر</div>
-      <div class="mode-note" id="mode-indicator"></div>
-
+      <div class="auth-subtitle" id="auth-sub">نظام صارم: حد التبديل 2/2 أسبوعياً</div>
+      <div class="mode-note">وضع محلي نظيف (rafiq_bac_v2) — مفصول عن أي بيانات أو مفاتيح قديمة</div>
       <div id="auth-error" class="error"></div>
 
       <div class="input-group">
         <label>اسم المستخدم</label>
         <input type="text" id="auth-username" placeholder="اكتب اسمك أو لقبك..." />
       </div>
-
       <div class="input-group">
         <label>كلمة السر</label>
-        <input type="password" id="auth-password" placeholder="أي كلمة سر تريدها..." />
+        <input type="password" id="auth-password" placeholder="كلمة السر..." />
       </div>
-
       <div class="input-group" id="stream-group" style="display:none;">
         <label>الشعبة الدراسية</label>
         <select id="auth-stream">
@@ -310,7 +219,7 @@
         </select>
       </div>
 
-      <button type="button" class="primary" id="auth-submit">دخول إلى المنصة</button>
+      <button type="button" class="primary full" id="auth-submit">دخول إلى المنصة</button>
       <button type="button" class="ghost" id="auth-switch">ليس لديك حساب؟ أنشئ حساباً الآن</button>
     </div>
   </div>
@@ -318,41 +227,46 @@
   <div id="main-screen" class="container" style="display:none;">
     <header>
       <div>
-        <h2 style="margin:0;">أهلاً، <span id="me-username"></span></h2>
-        <small style="color:var(--text-muted);">الشعبة: <span id="me-stream"></span></small>
+        <h2 style="margin:0;">رفيق الباك — <span id="me-username"></span></h2>
+        <small class="muted">الشعبة: <span id="me-stream"></span> • الهدف: <span id="me-target">17.5</span> • تقييم الليسي: <span id="grade-verdict">—</span></small>
       </div>
       <div class="hud-stats">
-        <div class="stat-pill">الخبرة: <strong id="me-xp">0</strong> XP</div>
-        <div class="stat-pill">الرتبة: <strong id="me-rank">مبتدئ</strong></div>
-        <button type="button" class="btn-logout" id="logout-btn">تسجيل خروج</button>
+        <div class="stat-pill">التبديلات: <strong id="me-swaps">2/2</strong></div>
+        <div class="stat-pill">الالتزام: <strong id="me-discipline">100%</strong></div>
+        <div class="stat-pill">التهرب: <strong id="me-evasions">0</strong></div>
+        <div class="stat-pill">XP: <strong id="me-xp">0</strong></div>
+        <button type="button" class="danger" id="reset-week-btn">بداية أسبوع</button>
+        <button type="button" class="danger" id="logout-btn">خروج</button>
       </div>
     </header>
 
-    <div class="rank-progress-card">
-      <div class="progress-header">
-        <span>التقدم نحو الرتبة القادمة</span>
-        <span id="xp-next-label">0 / 250 XP</span>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="xp-bar"></div>
-      </div>
-    </div>
-
     <div class="grid">
       <div class="card">
-        <h3>مسار الدروس (الرياضيات)</h3>
-        <div id="lessons-container"></div>
+        <h3>مهام اليوم (مفاوضة صارمة)</h3>
+        <div id="tasks-container"></div>
+
+        <h3 style="margin-top:18px;">مراقبة نقاط الليسي</h3>
+        <div class="row-2">
+          <div>
+            <label class="muted">الهدف العام</label>
+            <input type="number" step="0.25" min="0" max="20" id="target-input" placeholder="الهدف" />
+          </div>
+          <div>
+            <label class="muted">نقطة الفيزياء</label>
+            <input type="number" step="0.25" min="0" max="20" id="physics-input" placeholder="نقطة الفيزياء" />
+          </div>
+        </div>
+        <button type="button" class="primary full" style="margin-top:10px;" id="save-grades-btn">تحديث النقطة والحكم</button>
       </div>
 
       <div class="card">
-        <h3>نطاق الاختبار والتحدي</h3>
-        <p style="color:var(--text-muted); margin:0 0 8px 0; font-size:13px;">
-          النظام يختبرك فقط في الدروس المفتوحة أو قيد الدراسة:
-        </p>
-        <ul id="scope-container" class="scope-list"></ul>
-        <button type="button" class="primary" style="margin-top:18px;" id="challenge-btn">
-          إتمام تحدي الدروس المفتوحة (+75 XP)
-        </button>
+        <h3>حوار الرفيق الصارم (جاهز لربط AI Backend)</h3>
+        <textarea id="coach-input" rows="3" placeholder="مثال: بدّل لي الفيزياء بالرياضيات، أو اطلب Quiz قصير في المتتاليات..."></textarea>
+        <button type="button" class="primary full" style="margin-top:8px;" id="coach-send-btn">إرسال للرفيق</button>
+        <div id="coach-reply" class="log-item" style="margin-top:12px;">في انتظار أمرك. بدون أعذار.</div>
+
+        <h3 style="margin-top:18px;">سجل القرارات</h3>
+        <div id="logs-container"></div>
       </div>
 
       <div class="card">
@@ -362,389 +276,265 @@
     </div>
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, collection, query, orderBy, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+  <script>
+    // ضع رابط الـ Backend/Worker الآمن هنا لاحقاً (اتركه فارغاً للوضع المحلي الصارم)
+    const AI_BACKEND_URL = "";
 
-    const firebaseConfig = {
-      apiKey: "YOUR_NEW_API_KEY",
-      authDomain: "YOUR_NEW_PROJECT.firebaseapp.com",
-      projectId: "YOUR_NEW_PROJECT_ID",
-      storageBucket: "YOUR_NEW_PROJECT.appspot.com",
-      messagingSenderId: "YOUR_NEW_SENDER_ID",
-      appId: "YOUR_NEW_APP_ID"
-    };
+    const ACCOUNTS_KEY = "rafiq_bac_accounts_v2";
+    const ACTIVE_KEY = "rafiq_bac_active_v2";
 
-    const hasRealFirebase = !String(firebaseConfig.apiKey || "").includes("YOUR_NEW_");
-    let auth = null;
-    let db = null;
-
-    if (hasRealFirebase) {
-      try {
-        const app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
-      } catch (e) {
-        console.error("Firebase init error:", e);
-      }
-    }
-
-    const INITIAL_LESSONS = [
-      { id: 1, title: "الدوال العددية (نهايات، اشتقاق، مناقشة)", status: "unlocked" },
-      { id: 2, title: "المتتاليات العددية", status: "active" },
-      { id: 3, title: "الأعداد المركبة", status: "locked" },
-      { id: 4, title: "الدوال الأصلية والتكامل", status: "locked" },
-      { id: 5, title: "الاحتمالات", status: "locked" }
+    const INITIAL_TASKS = [
+      { id: 1, subject: "علوم", coeff: 6, title: "مراجعة التركيب الضوئي + تمرين تطبيقي", done: false },
+      { id: 2, subject: "فيزياء", coeff: 5, title: "سلسلة الوحدة 1 + تصحيح أخطاء", done: false },
+      { id: 3, subject: "رياضيات", coeff: 5, title: "دالة أسية + مناقشة بيانية", done: false }
     ];
 
     let isSignup = false;
     let currentUser = null;
     let profile = null;
-    let unsubLeaderboard = null;
 
-    const modeNoteEl = document.getElementById("mode-indicator");
-    modeNoteEl.textContent = hasRealFirebase && auth && db
-      ? "وضع السحابة مفعّل (Firebase)"
-      : "وضع التجربة الفورية المحلي — يعمل فوراً حتى تضيف مفاتيح Firebase";
-
-    function encodeUserKey(raw) {
-      const trimmed = raw.trim().toLowerCase();
-      const hex = Array.from(new TextEncoder().encode(trimmed))
-        .map(b => b.toString(16).padStart(2, "0"))
-        .join("");
-      return hex || "user";
-    }
-
-    function normalizeAuthPassword(rawPass) {
-      return rawPass.length >= 6 ? rawPass : rawPass + "__bac18_pad";
+    function encodeKey(raw) {
+      return Array.from(new TextEncoder().encode(raw.trim().toLowerCase()))
+        .map(b => b.toString(16).padStart(2, "0")).join("") || "user";
     }
 
     function showError(msg) {
       const el = document.getElementById("auth-error");
-      if (!msg) {
-        el.style.display = "none";
-        el.textContent = "";
-      } else {
-        el.style.display = "block";
-        el.textContent = msg;
-      }
+      el.style.display = msg ? "block" : "none";
+      el.textContent = msg || "";
     }
 
-    function getLocalAccounts() {
-      return JSON.parse(localStorage.getItem("bac18_local_accounts_v2") || "{}");
+    function getAccounts() { return JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || "{}"); }
+    function saveAccounts(acc) { localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(acc)); }
+
+    function makeFreshProfile(username, stream) {
+      return {
+        username,
+        stream,
+        targetAvg: 17.5,
+        physicsGrade: 13.5,
+        swapsRemaining: 2,
+        completedCount: 0,
+        evasions: 0,
+        xp: 0,
+        tasks: JSON.parse(JSON.stringify(INITIAL_TASKS)),
+        logs: ["تم تهيئة العقد: حد التبديل 2/2 أسبوعياً."]
+      };
     }
 
-    function saveLocalAccounts(accounts) {
-      localStorage.setItem("bac18_local_accounts_v2", JSON.stringify(accounts));
-    }
-
-    function enterMainScreen(userObj, profileData) {
+    function enterMain(userObj, prof) {
       currentUser = userObj;
-      profile = profileData;
+      profile = { ...makeFreshProfile(prof.username, prof.stream), ...prof };
       document.getElementById("auth-screen").style.display = "none";
       document.getElementById("main-screen").style.display = "block";
-      renderApp();
-      renderLocalLeaderboard();
+      render();
+      renderLeaderboard();
     }
 
-    function renderLocalLeaderboard() {
-      const accounts = getLocalAccounts();
-      const list = Object.values(accounts)
-        .map(acc => ({
-          username: acc.profile.username,
-          stream: acc.profile.stream,
-          xp: acc.profile.xp || 0
-        }))
-        .sort((a, b) => b.xp - a.xp)
-        .slice(0, 15);
-
-      const container = document.getElementById("leaderboard-container");
-      container.innerHTML = "";
-      list.forEach((item, idx) => {
-        const rank = idx + 1;
-        const row = document.createElement("div");
-        row.className = "leader-row" + (rank === 1 ? " top-1" : "");
-        row.innerHTML = `
-          <div>
-            <span class="rank-num">${rank}</span>
-            <strong>${item.username}</strong>
-            <small style="color:var(--text-muted); margin-right:6px;">${item.stream || ""}</small>
-          </div>
-          <strong style="color:var(--accent-cyan);">${item.xp} XP</strong>
-        `;
-        container.appendChild(row);
-      });
+    function disciplinePct() {
+      const total = Math.max(1, (profile.completedCount || 0) + (profile.evasions || 0));
+      return Math.max(0, Math.round(((profile.completedCount || 0) / total) * 100));
     }
 
-    function handleLocalAuth(displayUsername, rawPassword, stream) {
-      const key = encodeUserKey(displayUsername);
-      const accounts = getLocalAccounts();
+    function handleSwap(taskId) {
+      const task = profile.tasks.find(t => t.id === taskId);
+      if (!task || task.done) return;
 
-      if (isSignup) {
-        if (accounts[key]) {
-          showError("اسم المستخدم مستعمل مسبقاً في هذا المتصفح.");
-          return;
-        }
-        const freshProfile = {
-          username: displayUsername,
-          stream: stream || "علوم تجريبية",
-          xp: 0,
-          lessons: JSON.parse(JSON.stringify(INITIAL_LESSONS))
-        };
-        accounts[key] = { password: rawPassword, profile: freshProfile };
-        saveLocalAccounts(accounts);
-        localStorage.setItem("bac18_active_user_v2", key);
-        enterMainScreen({ uid: key, isLocal: true }, freshProfile);
+      if (profile.swapsRemaining > 0) {
+        profile.swapsRemaining -= 1;
+        const oldSub = task.subject;
+        task.subject = "مادة بديلة (أولوية)";
+        task.title = `تعويض ${oldSub}: تمرين إضافي خلال نفس الأسبوع`;
+        profile.logs.unshift(`مقبول: تبديل (${oldSub}) + حصة تعويض. المتبقي: ${profile.swapsRemaining}/2.`);
       } else {
-        const existing = accounts[key];
-        if (!existing || existing.password !== rawPassword) {
-          showError("اسم المستخدم أو كلمة السر غير صحيحة.");
-          return;
+        const keep = confirm("مرفوض: رصيد التبديل 0/2 هذا الأسبوع.\nموافق = إكمال المهمة الحالية\nإلغاء = تسجيل تهرب مسجل");
+        if (keep) {
+          profile.logs.unshift(`مرفوض: التزمت بإكمال (${task.subject}).`);
+        } else {
+          profile.evasions += 1;
+          profile.logs.unshift(`تهرب مسجل: محاولة تبديل بدون رصيد في (${task.subject}).`);
         }
-        localStorage.setItem("bac18_active_user_v2", key);
-        enterMainScreen({ uid: key, isLocal: true }, existing.profile);
+      }
+      persist();
+    }
+
+    function completeTask(taskId) {
+      const task = profile.tasks.find(t => t.id === taskId);
+      if (!task || task.done) return;
+      task.done = true;
+      profile.completedCount += 1;
+      profile.xp += 75;
+      profile.logs.unshift(`إنجاز: أنهيت (${task.subject}) (+75 XP).`);
+      persist();
+    }
+
+    async function askStrictCoach() {
+      const prompt = document.getElementById("coach-input").value.trim();
+      if (!prompt) return;
+      const replyEl = document.getElementById("coach-reply");
+
+      const studentState = {
+        username: profile.username,
+        stream: profile.stream,
+        targetAvg: profile.targetAvg,
+        physicsGrade: profile.physicsGrade,
+        swapsRemaining: profile.swapsRemaining,
+        disciplineIndex: disciplinePct(),
+        evasions: profile.evasions
+      };
+
+      if (!AI_BACKEND_URL) {
+        const verdict = profile.physicsGrade < profile.targetAvg
+          ? `الفيزياء (${profile.physicsGrade}) تحت الهدف (${profile.targetAvg}).`
+          : `الفيزياء محققة للهدف.`;
+        replyEl.textContent =
+          `القرار: حازم | التبديلات: ${profile.swapsRemaining}/2 | الالتزام: ${disciplinePct()}% — ${verdict} نفّذ مهمة اليوم أولاً.`;
+        return;
+      }
+
+      try {
+        replyEl.textContent = "جاري التحليل...";
+        const res = await fetch(AI_BACKEND_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt, student_state: studentState })
+        });
+        const data = await res.json();
+        replyEl.textContent = data.reply || "لا يوجد رد من الخادم.";
+      } catch {
+        replyEl.textContent = "تعذر الاتصال بـ AI Backend.";
       }
     }
 
-    document.getElementById("auth-switch").addEventListener("click", () => {
+    function renderLeaderboard() {
+      const accounts = getAccounts();
+      const list = Object.values(accounts)
+        .map(a => ({ username: a.profile.username, xp: a.profile.xp || 0, disc: a.profile.evasions || 0 }))
+        .sort((a, b) => b.xp - a.xp).slice(0, 10);
+      const el = document.getElementById("leaderboard-container");
+      el.innerHTML = list.map((item, i) => `
+        <div class="leader-row ${i === 0 ? "top-1" : ""}">
+          <div><strong>#${i + 1} ${item.username}</strong> <span class="muted">(تهرب: ${item.disc})</span></div>
+          <strong style="color:var(--accent-cyan)">${item.xp} XP</strong>
+        </div>
+      `).join("");
+    }
+
+    function render() {
+      document.getElementById("me-username").textContent = profile.username;
+      document.getElementById("me-stream").textContent = profile.stream;
+      document.getElementById("me-target").textContent = profile.targetAvg;
+      document.getElementById("me-swaps").textContent = `${profile.swapsRemaining}/2`;
+      document.getElementById("me-discipline").textContent = `${disciplinePct()}%`;
+      document.getElementById("me-evasions").textContent = profile.evasions;
+      document.getElementById("me-xp").textContent = profile.xp;
+
+      const diff = (profile.physicsGrade - profile.targetAvg).toFixed(2);
+      document.getElementById("grade-verdict").textContent =
+        profile.physicsGrade >= profile.targetAvg ? `ممتاز (+${diff})` : `تراجع (${diff})`;
+
+      document.getElementById("target-input").value = profile.targetAvg;
+      document.getElementById("physics-input").value = profile.physicsGrade;
+
+      const tasksEl = document.getElementById("tasks-container");
+      tasksEl.innerHTML = "";
+      profile.tasks.forEach(t => {
+        const row = document.createElement("div");
+        row.className = "task-item";
+        row.innerHTML = `
+          <div>
+            <strong>${t.subject}</strong> <span class="muted">(معامل ${t.coeff})</span>
+            <div class="muted">${t.title}</div>
+          </div>
+          <div class="actions"></div>
+        `;
+        const actions = row.querySelector(".actions");
+        const doneBtn = document.createElement("button");
+        doneBtn.className = "ok";
+        doneBtn.textContent = t.done ? "منجزة" : "إنجاز";
+        doneBtn.disabled = t.done;
+        doneBtn.onclick = () => completeTask(t.id);
+
+        const swapBtn = document.createElement("button");
+        swapBtn.className = "danger";
+        swapBtn.textContent = "تبديل";
+        swapBtn.disabled = t.done;
+        swapBtn.onclick = () => handleSwap(t.id);
+
+        actions.append(doneBtn, swapBtn);
+        tasksEl.appendChild(row);
+      });
+
+      document.getElementById("logs-container").innerHTML =
+        (profile.logs || []).slice(0, 6).map(l => `<div class="log-item">${l}</div>`).join("");
+    }
+
+    function persist() {
+      render();
+      if (!currentUser || !profile) return;
+      const accounts = getAccounts();
+      accounts[currentUser.uid] = { ...(accounts[currentUser.uid] || {}), profile };
+      saveAccounts(accounts);
+      renderLeaderboard();
+    }
+
+    document.getElementById("auth-switch").onclick = () => {
       isSignup = !isSignup;
       showError("");
       document.getElementById("auth-heading").textContent = isSignup ? "إنشاء حساب جديد" : "تسجيل الدخول";
-      document.getElementById("auth-sub").textContent = isSignup
-        ? "اختر اسم مستخدم وأي كلمة سر للبدء"
-        : "ادخل باسم المستخدم وكلمة السر التي اخترتها";
       document.getElementById("stream-group").style.display = isSignup ? "block" : "none";
       document.getElementById("auth-submit").textContent = isSignup ? "إنشاء الحساب والدخول" : "دخول إلى المنصة";
-      document.getElementById("auth-switch").textContent = isSignup
-        ? "لديك حساب بالفعل؟ سجّل الدخول"
-        : "ليس لديك حساب؟ أنشئ حساباً الآن";
-    });
+      document.getElementById("auth-switch").textContent = isSignup ? "لديك حساب؟ سجّل الدخول" : "ليس لديك حساب؟ أنشئ حساباً";
+    };
 
-    document.getElementById("auth-submit").addEventListener("click", async () => {
+    document.getElementById("auth-submit").onclick = () => {
       showError("");
-      const submitBtn = document.getElementById("auth-submit");
-      const displayUsername = document.getElementById("auth-username").value.trim();
-      const rawPassword = document.getElementById("auth-password").value;
+      const u = document.getElementById("auth-username").value.trim();
+      const p = document.getElementById("auth-password").value;
       const stream = document.getElementById("auth-stream").value;
+      if (!u || !p) return showError("يرجى إدخال اسم المستخدم وكلمة السر.");
 
-      if (!displayUsername) {
-        showError("يرجى كتابة اسم المستخدم.");
-        return;
-      }
-      if (!rawPassword) {
-        showError("يرجى كتابة كلمة السر.");
-        return;
-      }
-
-      submitBtn.disabled = true;
-      try {
-        if (!hasRealFirebase || !auth || !db) {
-          handleLocalAuth(displayUsername, rawPassword, stream);
-          return;
-        }
-
-        const userKey = encodeUserKey(displayUsername);
-        const internalEmail = `u_${userKey}@bac18.app`;
-        const authPass = normalizeAuthPassword(rawPassword);
-
-        if (isSignup) {
-          const checkRef = doc(db, "usernames_v2", userKey);
-          const snap = await getDoc(checkRef);
-          if (snap.exists()) {
-            showError("اسم المستخدم مستعمل مسبقاً، اختر اسماً آخر.");
-            return;
-          }
-
-          const cred = await createUserWithEmailAndPassword(auth, internalEmail, authPass);
-          const freshProfile = {
-            username: displayUsername,
-            stream,
-            xp: 0,
-            lessons: INITIAL_LESSONS
-          };
-
-          await setDoc(checkRef, { uid: cred.user.uid, username: displayUsername });
-          await setDoc(doc(db, "users_v2", cred.user.uid), freshProfile);
-          await setDoc(doc(db, "leaderboard_v2", cred.user.uid), {
-            username: displayUsername,
-            stream,
-            xp: 0
-          });
-        } else {
-          await signInWithEmailAndPassword(auth, internalEmail, authPass);
-        }
-      } catch (err) {
-        const code = err?.code || "";
-        if (code.includes("email-already-in-use")) {
-          showError("اسم المستخدم مسجل مسبقاً.");
-        } else if (code.includes("invalid-credential") || code.includes("user-not-found") || code.includes("wrong-password")) {
-          showError("اسم المستخدم أو كلمة السر غير صحيحة.");
-        } else {
-          showError("تعذر الاتصال بالخادم؛ تأكد من إعدادات Firebase وتفعيل Email/Password.");
-        }
-      } finally {
-        submitBtn.disabled = false;
-      }
-    });
-
-    document.getElementById("logout-btn").addEventListener("click", async () => {
-      if (hasRealFirebase && auth && currentUser && !currentUser.isLocal) {
-        await signOut(auth);
+      const key = encodeKey(u);
+      const accounts = getAccounts();
+      if (isSignup) {
+        if (accounts[key]) return showError("اسم المستخدم مستعمل مسبقاً.");
+        const fresh = makeFreshProfile(u, stream);
+        accounts[key] = { password: p, profile: fresh };
+        saveAccounts(accounts);
+        localStorage.setItem(ACTIVE_KEY, key);
+        enterMain({ uid: key, isLocal: true }, fresh);
       } else {
-        localStorage.removeItem("bac18_active_user_v2");
-        currentUser = null;
-        profile = null;
-        document.getElementById("auth-screen").style.display = "flex";
-        document.getElementById("main-screen").style.display = "none";
+        const existing = accounts[key];
+        if (!existing || existing.password !== p) return showError("بيانات الدخول غير صحيحة.");
+        localStorage.setItem(ACTIVE_KEY, key);
+        enterMain({ uid: key, isLocal: true }, existing.profile);
       }
-    });
+    };
 
-    document.getElementById("challenge-btn").addEventListener("click", () => {
-      const allowed = profile.lessons.filter((l) => l.status === "unlocked" || l.status === "active");
-      if (!allowed.length) return;
-      profile.xp = (profile.xp || 0) + 75;
-      persistChanges();
-    });
+    document.getElementById("save-grades-btn").onclick = () => {
+      profile.targetAvg = parseFloat(document.getElementById("target-input").value) || 17.5;
+      profile.physicsGrade = parseFloat(document.getElementById("physics-input").value) || 0;
+      profile.logs.unshift(`مراقبة الليسي: الفيزياء ${profile.physicsGrade} مقابل الهدف ${profile.targetAvg}.`);
+      persist();
+    };
 
-    function subscribeLeaderboard() {
-      if (!hasRealFirebase || !db) return;
-      const q = query(collection(db, "leaderboard_v2"), orderBy("xp", "desc"), limit(15));
-      unsubLeaderboard = onSnapshot(q, (snapshot) => {
-        const container = document.getElementById("leaderboard-container");
-        container.innerHTML = "";
-        let rank = 1;
-        snapshot.forEach((docSnap) => {
-          const item = docSnap.data();
-          const row = document.createElement("div");
-          row.className = "leader-row" + (rank === 1 ? " top-1" : "");
-          row.innerHTML = `
-            <div>
-              <span class="rank-num">${rank++}</span>
-              <strong>${item.username}</strong>
-              <small style="color:var(--text-muted); margin-right:6px;">${item.stream || ""}</small>
-            </div>
-            <strong style="color:var(--accent-cyan);">${item.xp} XP</strong>
-          `;
-          container.appendChild(row);
-        });
-      });
-    }
+    document.getElementById("reset-week-btn").onclick = () => {
+      profile.swapsRemaining = 2;
+      profile.tasks.forEach(t => t.done = false);
+      profile.logs.unshift("بداية أسبوع جديدة: عاد رصيد التبديل إلى 2/2.");
+      persist();
+    };
 
-    async function persistChanges() {
-      renderApp();
-      if (!currentUser || !profile) return;
+    document.getElementById("coach-send-btn").onclick = askStrictCoach;
 
-      if (currentUser.isLocal || !hasRealFirebase || !db) {
-        const accounts = getLocalAccounts();
-        accounts[currentUser.uid] = {
-          ...(accounts[currentUser.uid] || {}),
-          profile
-        };
-        saveLocalAccounts(accounts);
-        renderLocalLeaderboard();
-        return;
-      }
+    document.getElementById("logout-btn").onclick = () => {
+      localStorage.removeItem(ACTIVE_KEY);
+      location.reload();
+    };
 
-      await setDoc(doc(db, "users_v2", currentUser.uid), profile, { merge: true });
-      await setDoc(doc(db, "leaderboard_v2", currentUser.uid), {
-        username: profile.username,
-        stream: profile.stream,
-        xp: profile.xp
-      }, { merge: true });
-    }
-
-    function getRankInfo(xp) {
-      if (xp >= 1500) return { name: "مستوى 18/20", next: 2500, prev: 1500 };
-      if (xp >= 700) return { name: "مرشح للامتياز", next: 1500, prev: 700 };
-      if (xp >= 250) return { name: "منافس", next: 700, prev: 250 };
-      return { name: "مبتدئ", next: 250, prev: 0 };
-    }
-
-    function renderApp() {
-      const xpVal = profile.xp || 0;
-      const rankInfo = getRankInfo(xpVal);
-      document.getElementById("me-username").textContent = profile.username;
-      document.getElementById("me-stream").textContent = profile.stream;
-      document.getElementById("me-xp").textContent = xpVal;
-      document.getElementById("me-rank").textContent = rankInfo.name;
-
-      const pct = Math.min(100, Math.max(0, Math.round(((xpVal - rankInfo.prev) / (rankInfo.next - rankInfo.prev)) * 100)));
-      document.getElementById("xp-bar").style.width = `${pct}%`;
-      document.getElementById("xp-next-label").textContent = `${xpVal} / ${rankInfo.next} XP`;
-
-      const listEl = document.getElementById("lessons-container");
-      listEl.innerHTML = "";
-      profile.lessons.forEach((lesson) => {
-        const cls = lesson.status === "unlocked" ? "unlocked" : (lesson.status === "active" ? "active" : "locked");
-        const label = lesson.status === "unlocked" ? "مفتوح للاختبار" : (lesson.status === "active" ? "قيد الدراسة" : "مقفول");
-        const row = document.createElement("div");
-        row.className = "lesson-item";
-
-        const infoDiv = document.createElement("div");
-        infoDiv.innerHTML = `<div style="font-size:14px; font-weight:600;">${lesson.title}</div><span class="badge ${cls}">${label}</span>`;
-
-        const selectEl = document.createElement("select");
-        [
-          ["unlocked", "مفتوح للاختبار"],
-          ["active", "قيد الدراسة"],
-          ["locked", "مقفول"]
-        ].forEach(([val, txt]) => {
-          const opt = document.createElement("option");
-          opt.value = val;
-          opt.textContent = txt;
-          if (lesson.status === val) opt.selected = true;
-          selectEl.appendChild(opt);
-        });
-
-        selectEl.addEventListener("change", (e) => {
-          lesson.status = e.target.value;
-          persistChanges();
-        });
-
-        row.appendChild(infoDiv);
-        row.appendChild(selectEl);
-        listEl.appendChild(row);
-      });
-
-      const allowed = profile.lessons.filter((l) => l.status === "unlocked" || l.status === "active");
-      const scopeEl = document.getElementById("scope-container");
-      scopeEl.innerHTML = allowed.length
-        ? allowed.map((l) => `<li>${l.title}</li>`).join("")
-        : "<li>لا توجد دروس مفتوحة حالياً؛ افتح درساً واحداً على الأقل.</li>";
-    }
-
-    if (hasRealFirebase && auth && db) {
-      onAuthStateChanged(auth, async (user) => {
-        currentUser = user;
-        if (unsubLeaderboard) {
-          unsubLeaderboard();
-          unsubLeaderboard = null;
-        }
-
-        if (user) {
-          document.getElementById("auth-screen").style.display = "none";
-          document.getElementById("main-screen").style.display = "block";
-
-          const snap = await getDoc(doc(db, "users_v2", user.uid));
-          profile = snap.exists()
-            ? snap.data()
-            : { username: "طالب", stream: "علوم تجريبية", xp: 0, lessons: INITIAL_LESSONS };
-
-          renderApp();
-          subscribeLeaderboard();
-        } else {
-          document.getElementById("auth-screen").style.display = "flex";
-          document.getElementById("main-screen").style.display = "none";
-        }
-      });
-    } else {
-      const savedKey = localStorage.getItem("bac18_active_user_v2");
-      const accounts = getLocalAccounts();
-      if (savedKey && accounts[savedKey]) {
-        enterMainScreen({ uid: savedKey, isLocal: true }, accounts[savedKey].profile);
-      }
-    }
+    const saved = localStorage.getItem(ACTIVE_KEY);
+    const acc = getAccounts();
+    if (saved && acc[saved]) enterMain({ uid: saved, isLocal: true }, acc[saved].profile);
   </script>
 </body>
 </html>
