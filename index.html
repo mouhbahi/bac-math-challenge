@@ -3,538 +3,420 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>رفيق الباك — BAC 2027</title>
+  <title>رفيق الباك — نسخة التأسيس</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-base: #07090e;
-      --bg-glow-1: rgba(59, 130, 246, 0.14);
-      --bg-glow-2: rgba(139, 92, 246, 0.12);
-      --surface: rgba(17, 24, 39, 0.78);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-focus: #6366f1;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --primary: #6366f1;
-      --accent-cyan: #06b6d4;
-      --gold: #fbbf24;
-      --danger: #ef4444;
-      --ok: #10b981;
+      --bg: #07090e; --surface: #111827; --border: rgba(255,255,255,.1);
+      --text: #f8fafc; --muted: #94a3b8; --primary: #6366f1; --cyan: #06b6d4;
+      --ok: #10b981; --warn: #f59e0b; --bad: #ef4444;
     }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background-color: var(--bg-base);
-      background-image:
-        radial-gradient(circle at 15% 15%, var(--bg-glow-1), transparent 40%),
-        radial-gradient(circle at 85% 80%, var(--bg-glow-2), transparent 45%);
-      color: var(--text-main);
-      padding: 20px 16px;
-    }
-
-    .container { max-width: 1140px; margin: 0 auto; }
-
-    .auth-wrapper {
-      min-height: calc(100vh - 40px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .auth-box {
-      width: 100%;
-      max-width: 440px;
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px 28px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
-    }
-
-    .brand-badge {
-      display: inline-block;
-      background: rgba(99, 102, 241, 0.18);
-      border: 1px solid rgba(99, 102, 241, 0.4);
-      color: #a5b4fc;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    .auth-box h2 { margin: 0 0 6px 0; font-size: 24px; font-weight: 800; }
-    .auth-subtitle { color: var(--text-muted); font-size: 13px; margin-bottom: 16px; }
-    .mode-note { font-size: 12px; color: var(--accent-cyan); margin-bottom: 12px; }
-    .input-group { margin-bottom: 13px; }
-    .input-group label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; font-weight: 600; }
-
-    input, select, textarea {
-      width: 100%;
-      background: rgba(9, 13, 22, 0.9);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      padding: 11px 13px;
-      border-radius: 12px;
-      font-size: 14px;
-      outline: none;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--border-focus);
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
-    }
-
-    button {
-      border: none;
-      padding: 11px 15px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    button:disabled { opacity: 0.55; cursor: not-allowed; }
-    button.full { width: 100%; }
-    button.primary { background: linear-gradient(135deg, var(--primary), #4f46e5); color: #fff; }
-    button.danger { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
-    button.ok { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
-    button.ghost { background: transparent; color: var(--text-muted); margin-top: 8px; width: 100%; }
-
-    .error {
-      color: #fca5a5;
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.3);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      margin-bottom: 12px;
-      display: none;
-    }
-
-    header {
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px 22px;
-      margin-bottom: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .hud-stats { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .stat-pill {
-      background: rgba(9, 13, 22, 0.85);
-      border: 1px solid var(--border);
-      padding: 8px 13px;
-      border-radius: 12px;
-      font-size: 13px;
-    }
-    .stat-pill strong { color: var(--accent-cyan); font-size: 15px; }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 18px; }
-    .card {
-      background: var(--surface);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-    }
-    .card h3 { margin: 0 0 12px 0; font-size: 17px; font-weight: 800; }
-
-    .task-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 12px;
-      background: rgba(9, 13, 22, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 10px;
-    }
-
-    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
-    .muted { color: var(--text-muted); font-size: 13px; }
-    .log-item {
-      border-right: 3px solid var(--primary);
-      padding: 8px 12px;
-      background: rgba(9, 13, 22, 0.55);
-      border-radius: 8px;
-      margin-bottom: 8px;
-      font-size: 13px;
-      line-height: 1.6;
-    }
-    .leader-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 13px;
-      border-radius: 12px;
-      background: rgba(9, 13, 22, 0.7);
-      border: 1px solid var(--border);
-      margin-bottom: 8px;
-      font-size: 14px;
-    }
-    .top-1 { border-color: rgba(251, 191, 36, 0.45); }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    *, *::before, *::after { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 18px; }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    input, select, textarea { width: 100%; background: #090d16; color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    button { border: 0; border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer; background: var(--primary); color: #fff; }
+    button.ok { background: rgba(16,185,129,.2); color: #6ee7b7; }
+    button.bad { background: rgba(239,68,68,.2); color: #fca5a5; }
+    button.ghost { background: rgba(255,255,255,.07); color: var(--text); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab.active { outline: 2px solid var(--cyan); }
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #090d16; border: 1px solid var(--border); font-size: 12px; margin-left: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px; text-align: right; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .item { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #090d16; border: 1px solid var(--border); padding: 10px 12px; border-radius: 12px; margin-bottom: 8px; }
   </style>
 </head>
 <body>
-
-  <div id="auth-screen" class="auth-wrapper">
-    <div class="auth-box">
-      <span class="brand-badge">رفيق الباك • BAC 2027</span>
-      <h2 id="auth-heading">تسجيل الدخول</h2>
-      <div class="auth-subtitle" id="auth-sub">نظام صارم: حد التبديل 2/2 أسبوعياً</div>
-      <div class="mode-note">وضع محلي نظيف (rafiq_bac_v2) — مفصول عن أي بيانات أو مفاتيح قديمة</div>
-      <div id="auth-error" class="error"></div>
-
-      <div class="input-group">
-        <label>اسم المستخدم</label>
-        <input type="text" id="auth-username" placeholder="اكتب اسمك أو لقبك..." />
+<div class="wrap">
+  <div id="auth-box" class="card" style="max-width:480px;margin:40px auto;">
+    <h2 id="auth-title">إنشاء حساب — رفيق الباك</h2>
+    <div id="register-fields">
+      <div class="row" style="margin-bottom:10px;">
+        <input id="reg-name" placeholder="الاسم بالعربي (مثال: محمد)" />
+        <input id="reg-surname" placeholder="اللقب بالعربي" />
       </div>
-      <div class="input-group">
-        <label>كلمة السر</label>
-        <input type="password" id="auth-password" placeholder="كلمة السر..." />
+      <select id="reg-stream" style="margin-bottom:10px;">
+        <option value="علوم تجريبية">شعبة العلوم التجريبية</option>
+        <option value="رياضيات">شعبة الرياضيات</option>
+        <option value="تقني رياضي">شعبة تقني رياضي</option>
+      </select>
+    </div>
+    <input id="auth-email" type="email" placeholder="البريد الإلكتروني" style="margin-bottom:10px;" />
+    <input id="auth-pass" type="password" placeholder="كلمة السر" style="margin-bottom:10px;" />
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button id="auth-submit">متابعة</button>
+      <button id="auth-toggle" class="ghost" type="button">لدي حساب بالفعل (دخول بالإيميل)</button>
+    </div>
+    <div id="verify-box" style="display:none;margin-top:12px;" class="item">
+      <div>رمز التفعيل التجريبي: <strong id="verify-code"></strong><br><input id="verify-input" placeholder="أدخل الرمز لتفعيل الحساب" style="margin-top:6px;" /></div>
+      <button id="verify-btn" class="ok" type="button">تفعيل</button>
+    </div>
+    <div id="auth-msg" class="muted" style="margin-top:10px;"></div>
+  </div>
+
+  <div id="app-box" style="display:none;">
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div>
+        <h2 id="user-heading" style="margin:0;"></h2>
+        <span class="pill">التبديلات: <strong id="hud-swaps">2/2</strong></span>
+        <span class="pill">الالتزام: <strong id="hud-disc">100%</strong></span>
+        <span class="pill">المعدل الفصلي: <strong id="hud-avg">—</strong></span>
       </div>
-      <div class="input-group" id="stream-group" style="display:none;">
-        <label>الشعبة الدراسية</label>
-        <select id="auth-stream">
-          <option value="علوم تجريبية">شعبة العلوم التجريبية</option>
-          <option value="رياضيات">شعبة الرياضيات</option>
-          <option value="تقني رياضي">شعبة تقني رياضي</option>
+      <div style="display:flex;gap:8px;">
+        <button id="reset-week" class="bad" type="button">بداية أسبوع (2/2)</button>
+        <button id="logout" class="ghost" type="button">خروج</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="grades">كشف النقاط والمنحنى</button>
+      <button class="tab" data-tab="lab">تحدي التمارين والمؤقت</button>
+      <button class="tab" data-tab="mentor">غرفة الإرشاد والتبديل</button>
+      <button class="tab" data-tab="admin">لوحة الأدمن (الدروس)</button>
+    </div>
+
+    <section id="tab-grades" class="card">
+      <h3>كشف نقاط العام الدراسي (معاملات العلوم التجريبية)</h3>
+      <div class="row" style="margin-bottom:10px;">
+        <select id="term-select">
+          <option value="t1">الفصل الأول</option>
+          <option value="t2">الفصل الثاني</option>
+          <option value="t3">الفصل الثالث</option>
+        </select>
+        <input id="target-avg" type="number" step="0.1" min="0" max="20" value="17.5" placeholder="الهدف" />
+        <button id="save-grades" class="ok" type="button">حفظ وتحديث المنحنى</button>
+      </div>
+      <table>
+        <thead><tr><th>المادة</th><th>المعامل</th><th>النقطة / 20</th></tr></thead>
+        <tbody id="grades-tbody"></tbody>
+      </table>
+      <svg id="grades-chart" viewBox="0 0 600 180" style="width:100%;margin-top:14px;background:#090d16;border-radius:12px;"></svg>
+    </section>
+
+    <section id="tab-lab" class="card" style="display:none;">
+      <h3>مؤقت التحدي (الأساسيات فقط — المواد الثانوية مستبعدة)</h3>
+      <div class="row" style="margin-bottom:10px;">
+        <select id="lab-subject">
+          <option value="physics">الفيزياء (وحدات)</option>
+          <option value="sciences">العلوم الطبيعية (وحدات + أنماط)</option>
+          <option value="math">الرياضيات (محاور)</option>
+        </select>
+        <select id="lab-unit"></select>
+        <select id="lab-pattern"></select>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <button id="timer-start" class="ok" type="button">بدء التمرين</button>
+        <button id="timer-stop" class="bad" type="button" disabled>انتهاء</button>
+        <span class="pill">الوقت: <strong id="timer-display">00:00</strong></span>
+        <span id="timer-verdict" class="muted"></span>
+      </div>
+      <svg id="trend-chart" viewBox="0 0 600 160" style="width:100%;margin-top:14px;background:#090d16;border-radius:12px;"></svg>
+    </section>
+
+    <section id="tab-mentor" class="card" style="display:none;">
+      <h3>غرفة الإرشاد وعقد التبديل (2/2)</h3>
+      <div class="row" style="margin-bottom:10px;">
+        <select id="mentor-mode">
+          <option value="explain">إرشاد وفهم</option>
+          <option value="negotiate">مفاوضة صارمة</option>
+          <option value="push">تحفيز حازم</option>
+          <option value="audit">تحقيق سريع</option>
+        </select>
+        <button id="swap-btn" class="bad" type="button">طلب تبديل مادة (-1 من 2/2)</button>
+      </div>
+      <textarea id="mentor-msg" rows="3" placeholder="اسأل المرشد أو فاوضه..."></textarea>
+      <button id="mentor-send" style="margin-top:8px;" type="button">إرسال</button>
+      <div id="mentor-log" style="margin-top:12px;"></div>
+    </section>
+
+    <section id="tab-admin" class="card" style="display:none;">
+      <h3>لوحة الأدمن — بحث وفتح/غلق الدروس والوحدات</h3>
+      <div class="row" style="margin-bottom:10px;">
+        <input id="admin-search" placeholder="ابحث عن درس أو وحدة..." />
+        <select id="admin-filter-sub">
+          <option value="all">كل المواد</option>
+          <option value="physics">فيزياء</option>
+          <option value="sciences">علوم</option>
+          <option value="math">رياضيات</option>
         </select>
       </div>
-
-      <button type="button" class="primary full" id="auth-submit">دخول إلى المنصة</button>
-      <button type="button" class="ghost" id="auth-switch">ليس لديك حساب؟ أنشئ حساباً الآن</button>
-    </div>
+      <div id="admin-list"></div>
+    </section>
   </div>
+</div>
 
-  <div id="main-screen" class="container" style="display:none;">
-    <header>
-      <div>
-        <h2 style="margin:0;">رفيق الباك — <span id="me-username"></span></h2>
-        <small class="muted">الشعبة: <span id="me-stream"></span> • الهدف: <span id="me-target">17.5</span> • تقييم الليسي: <span id="grade-verdict">—</span></small>
-      </div>
-      <div class="hud-stats">
-        <div class="stat-pill">التبديلات: <strong id="me-swaps">2/2</strong></div>
-        <div class="stat-pill">الالتزام: <strong id="me-discipline">100%</strong></div>
-        <div class="stat-pill">التهرب: <strong id="me-evasions">0</strong></div>
-        <div class="stat-pill">XP: <strong id="me-xp">0</strong></div>
-        <button type="button" class="danger" id="reset-week-btn">بداية أسبوع</button>
-        <button type="button" class="danger" id="logout-btn">خروج</button>
-      </div>
-    </header>
+<script>
+const DB_KEY = "rafiq_bac_v3_store";
+const SUBJECTS = [
+  { code: "sciences", name: "العلوم الطبيعية", coeff: 6 },
+  { code: "physics", name: "الفيزياء", coeff: 5 },
+  { code: "math", name: "الرياضيات", coeff: 5 },
+  { code: "arabic", name: "الأدب العربي", coeff: 3 },
+  { code: "philo", name: "الفلسفة", coeff: 2 },
+  { code: "hist_geo", name: "التاريخ والجغرافيا", coeff: 2 },
+  { code: "french", name: "الفرنسية", coeff: 2 },
+  { code: "english", name: "الإنجليزية", coeff: 2 },
+  { code: "islamic", name: "العلوم الإسلامية", coeff: 2 }
+];
+const CATALOG_INIT = {
+  physics: [
+    { id: "p1", title: "المتابعة الزمنية لتحول كيميائي", unlocked: true },
+    { id: "p2", title: "التحولات النووية", unlocked: true },
+    { id: "p3", title: "الظواهر الكهربائية (RC/RL)", unlocked: false }
+  ],
+  sciences: [
+    { id: "s1", title: "التركيب الضوئي", unlocked: true, patterns: ["استرجاع منظم", "مسعى علمي", "تركيب وثائق"] },
+    { id: "s2", title: "تركيب البروتين", unlocked: true, patterns: ["استرجاع منظم", "مسعى علمي", "تركيب وثائق"] },
+    { id: "s3", title: "المناعة", unlocked: false, patterns: ["استرجاع منظم", "مسعى علمي", "تركيب وثائق"] }
+  ],
+  math: [
+    { id: "m1", title: "الدوال العددية", unlocked: true },
+    { id: "m2", title: "المتتاليات العددية", unlocked: true },
+    { id: "m3", title: "الأعداد المركبة", unlocked: false },
+    { id: "m4", title: "الاحتمالات", unlocked: false }
+  ]
+};
 
-    <div class="grid">
-      <div class="card">
-        <h3>مهام اليوم (مفاوضة صارمة)</h3>
-        <div id="tasks-container"></div>
+const store = JSON.parse(localStorage.getItem(DB_KEY) || '{"users":{},"session":null}');
+let modeLogin = false, pendingEmail = null, timerInterval = null, timerSec = 0;
+const saveStore = () => localStorage.setItem(DB_KEY, JSON.stringify(store));
+const currentUser = () => store.session ? store.users[store.session] : null;
 
-        <h3 style="margin-top:18px;">مراقبة نقاط الليسي</h3>
-        <div class="row-2">
-          <div>
-            <label class="muted">الهدف العام</label>
-            <input type="number" step="0.25" min="0" max="20" id="target-input" placeholder="الهدف" />
-          </div>
-          <div>
-            <label class="muted">نقطة الفيزياء</label>
-            <input type="number" step="0.25" min="0" max="20" id="physics-input" placeholder="نقطة الفيزياء" />
-          </div>
-        </div>
-        <button type="button" class="primary full" style="margin-top:10px;" id="save-grades-btn">تحديث النقطة والحكم</button>
-      </div>
+document.getElementById("auth-toggle").onclick = () => {
+  modeLogin = !modeLogin;
+  document.getElementById("register-fields").style.display = modeLogin ? "none" : "block";
+  document.getElementById("auth-title").textContent = modeLogin ? "تسجيل الدخول" : "إنشاء حساب — رفيق الباك";
+  document.getElementById("auth-toggle").textContent = modeLogin ? "إنشاء حساب جديد (بالعربي)" : "لدي حساب بالفعل (دخول بالإيميل)";
+};
 
-      <div class="card">
-        <h3>حوار الرفيق الصارم (جاهز لربط AI Backend)</h3>
-        <textarea id="coach-input" rows="3" placeholder="مثال: بدّل لي الفيزياء بالرياضيات، أو اطلب Quiz قصير في المتتاليات..."></textarea>
-        <button type="button" class="primary full" style="margin-top:8px;" id="coach-send-btn">إرسال للرفيق</button>
-        <div id="coach-reply" class="log-item" style="margin-top:12px;">في انتظار أمرك. بدون أعذار.</div>
+document.getElementById("auth-submit").onclick = () => {
+  const email = document.getElementById("auth-email").value.trim().toLowerCase();
+  const pass = document.getElementById("auth-pass").value;
+  const msg = document.getElementById("auth-msg");
+  if (!email || !pass) return msg.textContent = "أدخل البريد وكلمة السر.";
 
-        <h3 style="margin-top:18px;">سجل القرارات</h3>
-        <div id="logs-container"></div>
-      </div>
-
-      <div class="card">
-        <h3>لوحة المتصدرين</h3>
-        <div id="leaderboard-container"></div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // ضع رابط الـ Backend/Worker الآمن هنا لاحقاً (اتركه فارغاً للوضع المحلي الصارم)
-    const AI_BACKEND_URL = "";
-
-    const ACCOUNTS_KEY = "rafiq_bac_accounts_v2";
-    const ACTIVE_KEY = "rafiq_bac_active_v2";
-
-    const INITIAL_TASKS = [
-      { id: 1, subject: "علوم", coeff: 6, title: "مراجعة التركيب الضوئي + تمرين تطبيقي", done: false },
-      { id: 2, subject: "فيزياء", coeff: 5, title: "سلسلة الوحدة 1 + تصحيح أخطاء", done: false },
-      { id: 3, subject: "رياضيات", coeff: 5, title: "دالة أسية + مناقشة بيانية", done: false }
-    ];
-
-    let isSignup = false;
-    let currentUser = null;
-    let profile = null;
-
-    function encodeKey(raw) {
-      return Array.from(new TextEncoder().encode(raw.trim().toLowerCase()))
-        .map(b => b.toString(16).padStart(2, "0")).join("") || "user";
+  if (modeLogin) {
+    const u = store.users[email];
+    if (!u || u.pass !== pass) return msg.textContent = "بيانات الدخول غير صحيحة.";
+    if (!u.verified) {
+      pendingEmail = email;
+      document.getElementById("verify-box").style.display = "flex";
+      document.getElementById("verify-code").textContent = u.verifyCode;
+      return msg.textContent = "الحساب غير مفعّل؛ فعّله أولاً.";
     }
-
-    function showError(msg) {
-      const el = document.getElementById("auth-error");
-      el.style.display = msg ? "block" : "none";
-      el.textContent = msg || "";
-    }
-
-    function getAccounts() { return JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || "{}"); }
-    function saveAccounts(acc) { localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(acc)); }
-
-    function makeFreshProfile(username, stream) {
-      return {
-        username,
-        stream,
-        targetAvg: 17.5,
-        physicsGrade: 13.5,
-        swapsRemaining: 2,
-        completedCount: 0,
-        evasions: 0,
-        xp: 0,
-        tasks: JSON.parse(JSON.stringify(INITIAL_TASKS)),
-        logs: ["تم تهيئة العقد: حد التبديل 2/2 أسبوعياً."]
-      };
-    }
-
-    function enterMain(userObj, prof) {
-      currentUser = userObj;
-      profile = { ...makeFreshProfile(prof.username, prof.stream), ...prof };
-      document.getElementById("auth-screen").style.display = "none";
-      document.getElementById("main-screen").style.display = "block";
-      render();
-      renderLeaderboard();
-    }
-
-    function disciplinePct() {
-      const total = Math.max(1, (profile.completedCount || 0) + (profile.evasions || 0));
-      return Math.max(0, Math.round(((profile.completedCount || 0) / total) * 100));
-    }
-
-    function handleSwap(taskId) {
-      const task = profile.tasks.find(t => t.id === taskId);
-      if (!task || task.done) return;
-
-      if (profile.swapsRemaining > 0) {
-        profile.swapsRemaining -= 1;
-        const oldSub = task.subject;
-        task.subject = "مادة بديلة (أولوية)";
-        task.title = `تعويض ${oldSub}: تمرين إضافي خلال نفس الأسبوع`;
-        profile.logs.unshift(`مقبول: تبديل (${oldSub}) + حصة تعويض. المتبقي: ${profile.swapsRemaining}/2.`);
-      } else {
-        const keep = confirm("مرفوض: رصيد التبديل 0/2 هذا الأسبوع.\nموافق = إكمال المهمة الحالية\nإلغاء = تسجيل تهرب مسجل");
-        if (keep) {
-          profile.logs.unshift(`مرفوض: التزمت بإكمال (${task.subject}).`);
-        } else {
-          profile.evasions += 1;
-          profile.logs.unshift(`تهرب مسجل: محاولة تبديل بدون رصيد في (${task.subject}).`);
-        }
-      }
-      persist();
-    }
-
-    function completeTask(taskId) {
-      const task = profile.tasks.find(t => t.id === taskId);
-      if (!task || task.done) return;
-      task.done = true;
-      profile.completedCount += 1;
-      profile.xp += 75;
-      profile.logs.unshift(`إنجاز: أنهيت (${task.subject}) (+75 XP).`);
-      persist();
-    }
-
-    async function askStrictCoach() {
-      const prompt = document.getElementById("coach-input").value.trim();
-      if (!prompt) return;
-      const replyEl = document.getElementById("coach-reply");
-
-      const studentState = {
-        username: profile.username,
-        stream: profile.stream,
-        targetAvg: profile.targetAvg,
-        physicsGrade: profile.physicsGrade,
-        swapsRemaining: profile.swapsRemaining,
-        disciplineIndex: disciplinePct(),
-        evasions: profile.evasions
-      };
-
-      if (!AI_BACKEND_URL) {
-        const verdict = profile.physicsGrade < profile.targetAvg
-          ? `الفيزياء (${profile.physicsGrade}) تحت الهدف (${profile.targetAvg}).`
-          : `الفيزياء محققة للهدف.`;
-        replyEl.textContent =
-          `القرار: حازم | التبديلات: ${profile.swapsRemaining}/2 | الالتزام: ${disciplinePct()}% — ${verdict} نفّذ مهمة اليوم أولاً.`;
-        return;
-      }
-
-      try {
-        replyEl.textContent = "جاري التحليل...";
-        const res = await fetch(AI_BACKEND_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ prompt, student_state: studentState })
-        });
-        const data = await res.json();
-        replyEl.textContent = data.reply || "لا يوجد رد من الخادم.";
-      } catch {
-        replyEl.textContent = "تعذر الاتصال بـ AI Backend.";
-      }
-    }
-
-    function renderLeaderboard() {
-      const accounts = getAccounts();
-      const list = Object.values(accounts)
-        .map(a => ({ username: a.profile.username, xp: a.profile.xp || 0, disc: a.profile.evasions || 0 }))
-        .sort((a, b) => b.xp - a.xp).slice(0, 10);
-      const el = document.getElementById("leaderboard-container");
-      el.innerHTML = list.map((item, i) => `
-        <div class="leader-row ${i === 0 ? "top-1" : ""}">
-          <div><strong>#${i + 1} ${item.username}</strong> <span class="muted">(تهرب: ${item.disc})</span></div>
-          <strong style="color:var(--accent-cyan)">${item.xp} XP</strong>
-        </div>
-      `).join("");
-    }
-
-    function render() {
-      document.getElementById("me-username").textContent = profile.username;
-      document.getElementById("me-stream").textContent = profile.stream;
-      document.getElementById("me-target").textContent = profile.targetAvg;
-      document.getElementById("me-swaps").textContent = `${profile.swapsRemaining}/2`;
-      document.getElementById("me-discipline").textContent = `${disciplinePct()}%`;
-      document.getElementById("me-evasions").textContent = profile.evasions;
-      document.getElementById("me-xp").textContent = profile.xp;
-
-      const diff = (profile.physicsGrade - profile.targetAvg).toFixed(2);
-      document.getElementById("grade-verdict").textContent =
-        profile.physicsGrade >= profile.targetAvg ? `ممتاز (+${diff})` : `تراجع (${diff})`;
-
-      document.getElementById("target-input").value = profile.targetAvg;
-      document.getElementById("physics-input").value = profile.physicsGrade;
-
-      const tasksEl = document.getElementById("tasks-container");
-      tasksEl.innerHTML = "";
-      profile.tasks.forEach(t => {
-        const row = document.createElement("div");
-        row.className = "task-item";
-        row.innerHTML = `
-          <div>
-            <strong>${t.subject}</strong> <span class="muted">(معامل ${t.coeff})</span>
-            <div class="muted">${t.title}</div>
-          </div>
-          <div class="actions"></div>
-        `;
-        const actions = row.querySelector(".actions");
-        const doneBtn = document.createElement("button");
-        doneBtn.className = "ok";
-        doneBtn.textContent = t.done ? "منجزة" : "إنجاز";
-        doneBtn.disabled = t.done;
-        doneBtn.onclick = () => completeTask(t.id);
-
-        const swapBtn = document.createElement("button");
-        swapBtn.className = "danger";
-        swapBtn.textContent = "تبديل";
-        swapBtn.disabled = t.done;
-        swapBtn.onclick = () => handleSwap(t.id);
-
-        actions.append(doneBtn, swapBtn);
-        tasksEl.appendChild(row);
-      });
-
-      document.getElementById("logs-container").innerHTML =
-        (profile.logs || []).slice(0, 6).map(l => `<div class="log-item">${l}</div>`).join("");
-    }
-
-    function persist() {
-      render();
-      if (!currentUser || !profile) return;
-      const accounts = getAccounts();
-      accounts[currentUser.uid] = { ...(accounts[currentUser.uid] || {}), profile };
-      saveAccounts(accounts);
-      renderLeaderboard();
-    }
-
-    document.getElementById("auth-switch").onclick = () => {
-      isSignup = !isSignup;
-      showError("");
-      document.getElementById("auth-heading").textContent = isSignup ? "إنشاء حساب جديد" : "تسجيل الدخول";
-      document.getElementById("stream-group").style.display = isSignup ? "block" : "none";
-      document.getElementById("auth-submit").textContent = isSignup ? "إنشاء الحساب والدخول" : "دخول إلى المنصة";
-      document.getElementById("auth-switch").textContent = isSignup ? "لديك حساب؟ سجّل الدخول" : "ليس لديك حساب؟ أنشئ حساباً";
+    store.session = email; saveStore(); bootApp();
+  } else {
+    const name = document.getElementById("reg-name").value.trim();
+    const surname = document.getElementById("reg-surname").value.trim();
+    if (!name || !surname) return msg.textContent = "أدخل الاسم واللقب بالعربي.";
+    const code = String(Math.floor(100000 + Math.random() * 900000));
+    store.users[email] = {
+      email, pass, name, surname,
+      stream: document.getElementById("reg-stream").value,
+      verified: false, verifyCode: code,
+      swaps: 2, evasions: 0, doneCount: 0, targetAvg: 17.5,
+      grades: { t1: {}, t2: {}, t3: {} },
+      catalog: JSON.parse(JSON.stringify(CATALOG_INIT)),
+      runs: [], logs: ["تم إنشاء الحساب؛ بانتظار التفعيل."]
     };
+    pendingEmail = email; saveStore();
+    document.getElementById("verify-box").style.display = "flex";
+    document.getElementById("verify-code").textContent = code;
+    msg.textContent = "تم إرسال رمز التفعيل التجريبي.";
+  }
+};
 
-    document.getElementById("auth-submit").onclick = () => {
-      showError("");
-      const u = document.getElementById("auth-username").value.trim();
-      const p = document.getElementById("auth-password").value;
-      const stream = document.getElementById("auth-stream").value;
-      if (!u || !p) return showError("يرجى إدخال اسم المستخدم وكلمة السر.");
+document.getElementById("verify-btn").onclick = () => {
+  const code = document.getElementById("verify-input").value.trim();
+  const u = store.users[pendingEmail];
+  if (u && code === u.verifyCode) {
+    u.verified = true; store.session = u.email; saveStore(); bootApp();
+  } else document.getElementById("auth-msg").textContent = "رمز التفعيل غير صحيح.";
+};
 
-      const key = encodeKey(u);
-      const accounts = getAccounts();
-      if (isSignup) {
-        if (accounts[key]) return showError("اسم المستخدم مستعمل مسبقاً.");
-        const fresh = makeFreshProfile(u, stream);
-        accounts[key] = { password: p, profile: fresh };
-        saveAccounts(accounts);
-        localStorage.setItem(ACTIVE_KEY, key);
-        enterMain({ uid: key, isLocal: true }, fresh);
-      } else {
-        const existing = accounts[key];
-        if (!existing || existing.password !== p) return showError("بيانات الدخول غير صحيحة.");
-        localStorage.setItem(ACTIVE_KEY, key);
-        enterMain({ uid: key, isLocal: true }, existing.profile);
-      }
-    };
+function bootApp() {
+  const u = currentUser();
+  if (!u || !u.verified) return;
+  document.getElementById("auth-box").style.display = "none";
+  document.getElementById("app-box").style.display = "block";
+  document.getElementById("user-heading").textContent = `${u.name} ${u.surname} — ${u.stream}`;
+  renderGradesTable(); drawGradesChart(); syncLabUnits(); renderAdmin(); renderMentor(); updateHud();
+}
 
-    document.getElementById("save-grades-btn").onclick = () => {
-      profile.targetAvg = parseFloat(document.getElementById("target-input").value) || 17.5;
-      profile.physicsGrade = parseFloat(document.getElementById("physics-input").value) || 0;
-      profile.logs.unshift(`مراقبة الليسي: الفيزياء ${profile.physicsGrade} مقابل الهدف ${profile.targetAvg}.`);
-      persist();
-    };
+function calcTermAvg(u, term) {
+  let sum = 0, coeffSum = 0;
+  SUBJECTS.forEach(s => {
+    const val = parseFloat(u.grades[term]?.[s.code]);
+    if (!Number.isNaN(val)) { sum += val * s.coeff; coeffSum += s.coeff; }
+  });
+  return coeffSum ? +(sum / coeffSum).toFixed(2) : null;
+}
 
-    document.getElementById("reset-week-btn").onclick = () => {
-      profile.swapsRemaining = 2;
-      profile.tasks.forEach(t => t.done = false);
-      profile.logs.unshift("بداية أسبوع جديدة: عاد رصيد التبديل إلى 2/2.");
-      persist();
-    };
+function updateHud() {
+  const u = currentUser();
+  document.getElementById("hud-swaps").textContent = `${u.swaps}/2`;
+  const total = Math.max(1, u.doneCount + u.evasions);
+  document.getElementById("hud-disc").textContent = `${Math.round((u.doneCount / total) * 100)}%`;
+  const term = document.getElementById("term-select").value;
+  const avg = calcTermAvg(u, term);
+  document.getElementById("hud-avg").textContent = avg !== null ? `${avg}/20` : "—";
+}
 
-    document.getElementById("coach-send-btn").onclick = askStrictCoach;
+function renderGradesTable() {
+  const u = currentUser();
+  const term = document.getElementById("term-select").value;
+  const tb = document.getElementById("grades-tbody");
+  tb.innerHTML = SUBJECTS.map(s => `
+    <tr>
+      <td>${s.name}</td><td>${s.coeff}</td>
+      <td><input type="number" step="0.25" min="0" max="20" data-sub="${s.code}" value="${u.grades[term]?.[s.code] ?? ""}" /></td>
+    </tr>
+  `).join("");
+}
 
-    document.getElementById("logout-btn").onclick = () => {
-      localStorage.removeItem(ACTIVE_KEY);
-      location.reload();
-    };
+document.getElementById("term-select").onchange = () => { renderGradesTable(); updateHud(); };
+document.getElementById("save-grades").onclick = () => {
+  const u = currentUser();
+  const term = document.getElementById("term-select").value;
+  u.targetAvg = parseFloat(document.getElementById("target-avg").value) || 17.5;
+  u.grades[term] = {};
+  document.querySelectorAll("#grades-tbody input").forEach(inp => {
+    if (inp.value !== "") u.grades[term][inp.dataset.sub] = parseFloat(inp.value);
+  });
+  saveStore(); updateHud(); drawGradesChart();
+};
 
-    const saved = localStorage.getItem(ACTIVE_KEY);
-    const acc = getAccounts();
-    if (saved && acc[saved]) enterMain({ uid: saved, isLocal: true }, acc[saved].profile);
-  </script>
+function drawGradesChart() {
+  const u = currentUser();
+  const pts = ["t1", "t2", "t3"].map((t, i) => ({ x: 110 + i * 190, y: calcTermAvg(u, t) }));
+  const svg = document.getElementById("grades-chart");
+  const valid = pts.filter(p => p.y !== null);
+  const poly = valid.map(p => `${p.x},${155 - (p.y / 20) * 125}`).join(" ");
+  svg.innerHTML = `
+    <line x1="50" y1="155" x2="570" y2="155" stroke="#334155" />
+    ${poly ? `<polyline fill="none" stroke="#06b6d4" stroke-width="3" points="${poly}" />` : ""}
+    ${pts.map((p, i) => `<text x="${p.x}" y="174" fill="#94a3b8" font-size="12" text-anchor="middle">فصل ${i+1}${p.y!==null?` (${p.y})`:""}</text>`).join("")}
+  `;
+}
+
+function syncLabUnits() {
+  const u = currentUser();
+  const sub = document.getElementById("lab-subject").value;
+  const unitSel = document.getElementById("lab-unit");
+  const patSel = document.getElementById("lab-pattern");
+  const units = u.catalog[sub].filter(x => x.unlocked);
+  unitSel.innerHTML = units.map(x => `<option value="${x.id}">${x.title}</option>`).join("") || `<option value="">لا توجد وحدات مفتوحة</option>`;
+  if (sub === "sciences") {
+    patSel.style.display = "block";
+    patSel.innerHTML = ["استرجاع منظم", "مسعى علمي", "تركيب وثائق"].map(p => `<option>${p}</option>`).join("");
+  } else patSel.style.display = "none";
+  drawTrendChart();
+}
+document.getElementById("lab-subject").onchange = syncLabUnits;
+
+document.getElementById("timer-start").onclick = () => {
+  timerSec = 0;
+  document.getElementById("timer-start").disabled = true;
+  document.getElementById("timer-stop").disabled = false;
+  timerInterval = setInterval(() => {
+    timerSec++;
+    const m = String(Math.floor(timerSec / 60)).padStart(2, "0");
+    const s = String(timerSec % 60).padStart(2, "0");
+    document.getElementById("timer-display").textContent = `${m}:${s}`;
+  }, 1000);
+};
+
+document.getElementById("timer-stop").onclick = () => {
+  clearInterval(timerInterval);
+  document.getElementById("timer-start").disabled = false;
+  document.getElementById("timer-stop").disabled = true;
+  const u = currentUser();
+  const sub = document.getElementById("lab-subject").value;
+  const unit = document.getElementById("lab-unit").value;
+  const pat = sub === "sciences" ? document.getElementById("lab-pattern").value : "عام";
+  const prev = u.runs.filter(r => r.sub === sub && r.unit === unit && r.pat === pat).slice(-3);
+  const avg = prev.length ? prev.reduce((a, b) => a + b.sec, 0) / prev.length : timerSec;
+  const delta = prev.length ? Math.round(((timerSec - avg) / avg) * 100) : 0;
+  u.runs.push({ sub, unit, pat, sec: timerSec });
+  u.doneCount++; saveStore(); updateHud();
+  document.getElementById("timer-verdict").textContent =
+    !prev.length ? "أول محاولة مسجلة." : (delta <= 0 ? `تحسن في السرعة (${delta}%)` : `تباطؤ (+${delta}%)`);
+  drawTrendChart();
+};
+
+function drawTrendChart() {
+  const u = currentUser();
+  const sub = document.getElementById("lab-subject").value;
+  const unit = document.getElementById("lab-unit").value;
+  const runs = u.runs.filter(r => r.sub === sub && r.unit === unit).slice(-8);
+  const maxS = Math.max(1, ...runs.map(r => r.sec));
+  const svg = document.getElementById("trend-chart");
+  const pts = runs.map((r, i) => `${60 + i * 70},${135 - (r.sec / maxS) * 100}`).join(" ");
+  svg.innerHTML = `<line x1="40" y1="135" x2="570" y2="135" stroke="#334155" />` +
+    (pts ? `<polyline fill="none" stroke="#10b981" stroke-width="3" points="${pts}" />` : `<text x="300" y="85" fill="#94a3b8" text-anchor="middle">لا توجد محاولات بعد لهذه الوحدة</text>`);
+}
+
+document.getElementById("swap-btn").onclick = () => {
+  const u = currentUser();
+  if (u.swaps > 0) { u.swaps--; u.logs.unshift(`تبديل مقبول + حصة تعويض. المتبقي: ${u.swaps}/2`); }
+  else { u.evasions++; u.logs.unshift("تبديل مرفوض (0/2) — تهرب مسجل."); }
+  saveStore(); updateHud(); renderMentor();
+};
+
+document.getElementById("mentor-send").onclick = () => {
+  const u = currentUser();
+  const mode = document.getElementById("mentor-mode").value;
+  const msg = document.getElementById("mentor-msg").value.trim();
+  if (!msg) return;
+  u.logs.unshift(`[${mode}] ${msg} → القرار: نفّذ الوحدة المفتوحة ثم اختبر نفسك.`);
+  document.getElementById("mentor-msg").value = "";
+  saveStore(); renderMentor();
+};
+
+function renderMentor() {
+  const u = currentUser();
+  document.getElementById("mentor-log").innerHTML = u.logs.slice(0, 8).map(l => `<div class="item">${l}</div>`).join("");
+}
+
+function renderAdmin() {
+  const u = currentUser();
+  const q = document.getElementById("admin-search").value.trim();
+  const f = document.getElementById("admin-filter-sub").value;
+  const list = document.getElementById("admin-list");
+  const rows = [];
+  ["physics", "sciences", "math"].forEach(sub => {
+    if (f !== "all" && f !== sub) return;
+    u.catalog[sub].forEach(item => {
+      if (q && !item.title.includes(q)) return;
+      rows.push(`<div class="item"><div><strong>[${sub}]</strong> ${item.title}</div><button class="${item.unlocked?"bad":"ok"}" onclick="toggleLesson('${sub}','${item.id}')">${item.unlocked?"إغلاق":"فتح"}</button></div>`);
+    });
+  });
+  list.innerHTML = rows.join("") || `<div class="muted">لا توجد نتائج.</div>`;
+}
+
+window.toggleLesson = (sub, id) => {
+  const u = currentUser();
+  const target = u.catalog[sub].find(x => x.id === id);
+  if (target) target.unlocked = !target.unlocked;
+  saveStore(); renderAdmin(); syncLabUnits();
+};
+
+document.getElementById("admin-search").oninput = renderAdmin;
+document.getElementById("admin-filter-sub").onchange = renderAdmin;
+document.getElementById("reset-week").onclick = () => { const u = currentUser(); u.swaps = 2; u.logs.unshift("بداية أسبوع: 2/2."); saveStore(); updateHud(); renderMentor(); };
+document.getElementById("logout").onclick = () => { store.session = null; saveStore(); location.reload(); };
+
+document.querySelectorAll(".tab").forEach(btn => btn.onclick = () => {
+  document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  ["grades", "lab", "mentor", "admin"].forEach(t => document.getElementById("tab-" + t).style.display = btn.dataset.tab === t ? "block" : "none");
+});
+
+if (currentUser()?.verified) bootApp();
+</script>
 </body>
 </html>
